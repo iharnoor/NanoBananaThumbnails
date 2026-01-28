@@ -1,0 +1,15 @@
+{
+  "name": "nano-banana-thumbnails",
+  "version": "1.0.0",
+  "description": "Thumbnail generator using Gemini Nano Banana model for CTR optimization",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server -p 3000 -o"
+  },
+  "keywords": ["gemini", "thumbnails", "ai", "ctr"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

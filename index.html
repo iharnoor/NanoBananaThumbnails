@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nano Banana Pro - YouTube Thumbnail Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>Library</h2>
+                <button class="btn-icon-sm" id="closeSidebar" title="Close">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="sidebar-tabs">
+                <button class="tab active" data-tab="characters">Characters</button>
+                <button class="tab" data-tab="elements">Elements</button>
+                <button class="tab" data-tab="styles">Styles</button>
+                <button class="tab" data-tab="prompts">Prompts</button>
+            </div>
+
+            <!-- Characters Tab -->
+            <div class="tab-content active" id="tab-characters">
+                <button class="btn-add-item" id="addCharacterBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Add Character
+                </button>
+                <div class="library-items" id="charactersList"></div>
+            </div>
+
+            <!-- Elements Tab -->
+            <div class="tab-content" id="tab-elements">
+                <button class="btn-add-item" id="addElementBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Add Element
+                </button>
+                <div class="library-items" id="elementsList"></div>
+            </div>
+
+            <!-- Styles Tab -->
+            <div class="tab-content" id="tab-styles">
+                <button class="btn-add-item" id="addStyleBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Add Style
+                </button>
+                <div class="library-items" id="stylesList"></div>
+            </div>
+
+            <!-- Prompts Tab -->
+            <div class="tab-content" id="tab-prompts">
+                <button class="btn-add-item" id="addPromptBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Save Prompt
+                </button>
+                <div class="library-items" id="promptsList"></div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Header -->
+            <header class="header">
+                <div class="logo">
+                    <span class="logo-icon">🍌</span>
+                    <h1>Nano Banana Pro</h1>
+                </div>
+            </header>
+
+            <!-- Selected Elements Bar -->
+            <div class="selected-elements" id="selectedElements" style="display:none;">
+                <span class="selected-label">Using:</span>
+                <div class="selected-chips" id="selectedChips"></div>
+                <button class="btn-clear-selection" id="clearSelection">Clear all</button>
+            </div>
+
+            <!-- Reference Images Preview -->
+            <div class="reference-preview" id="referencePreview" style="display:none;">
+                <div class="reference-images" id="referenceImages"></div>
+            </div>
+
+            <!-- Input Bar -->
+            <div class="input-container">
+                <div class="input-bar">
+                    <div class="textarea-wrapper">
+                        <textarea
+                            id="promptInput"
+                            placeholder="Type @ to tag characters or elements..."
+                            rows="1"
+                        ></textarea>
+                        <!-- @ Mention Dropdown -->
+                        <div class="mention-dropdown" id="mentionDropdown" style="display:none;">
+                            <div class="mention-header">Characters, Elements & Styles</div>
+                            <div class="mention-list" id="mentionList"></div>
+                            <div class="mention-hint">Type to filter &middot; Enter to select</div>
+                        </div>
+                    </div>
+                    <div class="input-actions">
+                        <button class="action-btn" id="addImagesBtn" title="Add reference images">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            Add images
+                        </button>
+                        <input type="file" id="imageInput" accept="image/*" multiple hidden>
+
+                        <button class="action-btn active" id="aspectRatioBtn" title="Aspect ratio">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+                            16:9
+                        </button>
+
+                        <button class="action-btn" id="resolutionBtn" title="Resolution">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg>
+                            1K
+                        </button>
+
+                        <button class="action-btn" id="contextBtn" title="CTR Context">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                            Context
+                        </button>
+
+                        <button class="action-btn" id="elementsBtn" title="Browse Elements">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+                            @ Elements
+                        </button>
+                    </div>
+                </div>
+                <button class="generate-btn" id="generateBtn" title="Generate">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </button>
+            </div>
+
+            <!-- Aspect Ratio Dropdown -->
+            <div class="dropdown" id="aspectRatioDropdown" style="display:none;">
+                <button class="dropdown-item" data-ratio="16:9" data-width="1920" data-height="1080">
+                    <span class="ratio-preview ratio-16-9"></span> 16:9 <span class="dim">YouTube</span>
+                </button>
+                <button class="dropdown-item" data-ratio="1:1" data-width="1080" data-height="1080">
+                    <span class="ratio-preview ratio-1-1"></span> 1:1 <span class="dim">Square</span>
+                </button>
+                <button class="dropdown-item" data-ratio="4:3" data-width="1440" data-height="1080">
+                    <span class="ratio-preview ratio-4-3"></span> 4:3 <span class="dim">Classic</span>
+                </button>
+                <button class="dropdown-item" data-ratio="9:16" data-width="1080" data-height="1920">
+                    <span class="ratio-preview ratio-9-16"></span> 9:16 <span class="dim">Shorts</span>
+                </button>
+            </div>
+
+            <!-- Resolution Dropdown -->
+            <div class="dropdown" id="resolutionDropdown" style="display:none;">
+                <button class="dropdown-item" data-res="1K">1K <span class="dim">1024px</span></button>
+                <button class="dropdown-item" data-res="2K">2K <span class="dim">2048px</span></button>
+            </div>
+
+            <!-- Context Modal -->
+            <div class="modal-overlay" id="contextModal" style="display:none;">
+                <div class="modal">
+                    <div class="modal-header">
+                        <h3>CTR Context</h3>
+                        <button class="btn-icon-sm" id="closeContextModal">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <label>Video Title</label>
+                        <input type="text" id="videoTitle" placeholder="Enter your video title..." class="modal-input">
+                        <label>Channel Niche</label>
+                        <select id="channelNiche" class="modal-input">
+                            <option value="">Select niche...</option>
+                            <option value="gaming">Gaming</option>
+                            <option value="tech">Tech / Reviews</option>
+                            <option value="vlog">Vlog / Lifestyle</option>
+                            <option value="education">Education</option>
+                            <option value="entertainment">Entertainment</option>
+                            <option value="music">Music</option>
+                            <option value="fitness">Fitness / Health</option>
+                            <option value="cooking">Cooking / Food</option>
+                            <option value="business">Business / Finance</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <label>Target Audience</label>
+                        <input type="text" id="targetAudience" placeholder="e.g., teenagers, tech enthusiasts..." class="modal-input">
+                        <label>Thumbnail Style</label>
+                        <select id="thumbnailStyle" class="modal-input">
+                            <option value="bold">Bold & High-Energy</option>
+                            <option value="clean">Clean & Professional</option>
+                            <option value="curiosity">Curiosity-Driven</option>
+                            <option value="comparison">Before/After or Comparison</option>
+                            <option value="reaction">Reaction / Emotional</option>
+                            <option value="cinematic">Cinematic / Film-like</option>
+                        </select>
+                        <button class="btn-primary" id="saveContext">Save Context</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Character Modal -->
+            <div class="modal-overlay" id="characterModal" style="display:none;">
+                <div class="modal">
+                    <div class="modal-header">
+                        <h3>Add Character</h3>
+                        <button class="btn-icon-sm close-modal" data-modal="characterModal">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <label>Character Name</label>
+                        <input type="text" id="charName" placeholder="e.g., Shocked Guy, Main Host..." class="modal-input">
+                        <label>Reference Images (upload 1-5)</label>
+                        <div class="upload-zone" id="charImageZone">
+                            <input type="file" id="charImageInput" accept="image/*" multiple hidden>
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            <p>Click or drag to upload</p>
+                        </div>
+                        <div class="char-preview-images" id="charPreviewImages"></div>
+                        <label>Description (auto-generated or manual)</label>
+                        <textarea id="charDescription" placeholder="Detailed character description for consistency..." class="modal-input" rows="3"></textarea>
+                        <div class="modal-actions">
+                            <button class="btn-secondary" id="autoDescribeChar">Auto-Describe with AI</button>
+                            <button class="btn-primary" id="saveCharacter">Save Character</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Element Modal -->
+            <div class="modal-overlay" id="elementModal" style="display:none;">
+                <div class="modal">
+                    <div class="modal-header">
+                        <h3>Add Element</h3>
+                        <button class="btn-icon-sm close-modal" data-modal="elementModal">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <label>Element Name</label>
+                        <input type="text" id="elemName" placeholder="e.g., Blue Gradient, Fire Effect..." class="modal-input">
+                        <label>Type</label>
+                        <select id="elemType" class="modal-input">
+                            <option value="background">Background</option>
+                            <option value="object">Object / Prop</option>
+                            <option value="text-style">Text Style</option>
+                            <option value="effect">Effect / Overlay</option>
+                            <option value="color-palette">Color Palette</option>
+                        </select>
+                        <label>Reference Image (optional)</label>
+                        <div class="upload-zone" id="elemImageZone">
+                            <input type="file" id="elemImageInput" accept="image/*" hidden>
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            <p>Click or drag to upload</p>
+                        </div>
+                        <div id="elemPreviewImage"></div>
+                        <label>Prompt Description</label>
+                        <textarea id="elemPrompt" placeholder="Describe this element for the AI..." class="modal-input" rows="3"></textarea>
+                        <button class="btn-primary" id="saveElement">Save Element</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Save Prompt Modal -->
+            <div class="modal-overlay" id="promptModal" style="display:none;">
+                <div class="modal">
+                    <div class="modal-header">
+                        <h3>Save Prompt Template</h3>
+                        <button class="btn-icon-sm close-modal" data-modal="promptModal">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <label>Template Name</label>
+                        <input type="text" id="tmplName" placeholder="e.g., Reaction Thumbnail, Tech Review..." class="modal-input">
+                        <label>Prompt Template</label>
+                        <textarea id="tmplPrompt" placeholder="Use {character} and {element} as placeholders..." class="modal-input" rows="5"></textarea>
+                        <p class="hint">Use {character}, {element}, {title} as placeholders</p>
+                        <button class="btn-primary" id="savePromptTemplate">Save Template</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Style Modal -->
+            <div class="modal-overlay" id="styleModal" style="display:none;">
+                <div class="modal">
+                    <div class="modal-header">
+                        <h3>Add Style</h3>
+                        <button class="btn-icon-sm close-modal" data-modal="styleModal">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <label>Style Name</label>
+                        <input type="text" id="styleName" placeholder="e.g., Bold Red Energy, Clean Minimal..." class="modal-input">
+                        <label>Background Description</label>
+                        <textarea id="styleBackground" placeholder="e.g., Dark red-to-black gradient with subtle noise texture..." class="modal-input" rows="3"></textarea>
+                        <label>Text Style Description</label>
+                        <textarea id="styleTextStyle" placeholder="e.g., Large white Impact font, thick black outline, slight 3D drop shadow..." class="modal-input" rows="3"></textarea>
+                        <label>Reference Image (optional)</label>
+                        <div class="upload-zone" id="styleImageZone">
+                            <input type="file" id="styleImageInput" accept="image/*" hidden>
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            <p>Click or drag to upload</p>
+                        </div>
+                        <div id="stylePreviewImage"></div>
+                        <button class="btn-primary" id="saveStyle">Save Style</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Gallery -->
+            <div class="results-section" id="resultsSection" style="display:none;">
+                <div class="results-header">
+                    <h2>Generated Thumbnails</h2>
+                    <div class="results-actions">
+                        <button class="btn-text" id="regenerateBtn">Regenerate</button>
+                    </div>
+                </div>
+                <div class="results-gallery" id="resultsGallery"></div>
+
+                <!-- AI Suggestions -->
+                <div class="suggestions-panel" id="suggestionsPanel" style="display:none;">
+                    <h3>CTR Optimization Tips</h3>
+                    <div class="suggestions-content" id="suggestionsContent"></div>
+                </div>
+            </div>
+
+            <!-- Generation History -->
+            <div class="history-section" id="historySection" style="display:none;">
+                <div class="history-header">
+                    <h3>Recent Generations</h3>
+                    <button class="btn-text" id="clearHistory">Clear</button>
+                </div>
+                <div class="history-grid" id="historyGrid"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="config.local.js"></script>
+    <script src="config.js"></script>
+    <script src="library.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
