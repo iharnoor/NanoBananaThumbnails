@@ -51,3 +51,7 @@ VARIANT STRATEGY:
 - Both variants must be distinctly different in execution while serving the same CTR goal
 
 Remember: The thumbnail is the first impression. It must stop the scroll, create curiosity, and compel the click in under 1 second.
+
+REFERENCE STYLE LIBRARY
+
+For requests that mention a saved style or ask for a reference-driven thumbnail, read [references/style-catalog.md](references/style-catalog.md). Match the selected style's visual hierarchy, lighting, subject placement, and density without copying its people, logos, or topic-specific content.
